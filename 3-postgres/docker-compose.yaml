@@ -7,7 +7,7 @@ services:
     volumes:
       - "postgres_data:/var/lib/postgresql/data"
     environment:
-      - POSTGRES_PASSWORD=i4PPAa20EqN7
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-CHANGE_ME}
     networks:
       - traefik
     deploy:
@@ -16,16 +16,10 @@ services:
       placement:
         constraints:
           - node.role == manager
-      resources:
-        limits:
-          cpus: "0.5"
-          memory: 1024M
-      
 volumes:
   postgres_data:
     external: true
     name: postgres_data
-    
 networks:
   traefik:
     external: true

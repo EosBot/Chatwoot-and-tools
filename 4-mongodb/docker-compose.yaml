@@ -9,22 +9,8 @@ services:
       - 'mongodb_data:/data/db'
       - 'mongodb_configdb_data:/data/configdb'
     environment:
-      - MONGO_INITDB_ROOT_USERNAME=admin
-      - MONGO_INITDB_ROOT_PASSWORD=cUT5A9s6dwQe
-      - PUID=1000
-      - PGID=1000
-    ports:
-      - '27017:27017'
-    deploy:
-      mode: replicated
-      replicas: 1
-      placement:
-        constraints:
-          - node.role == manager
-      resources:
-        limits:
-          cpus: "1"
-          memory: 1024M
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_INITDB_ROOT_USERNAME:-CHANGE_ME}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD:-CHANGE_ME}
 volumes:
   mongodb_data:
     external: true
